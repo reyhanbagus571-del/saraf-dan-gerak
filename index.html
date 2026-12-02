@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Saraf dan Sistem Gerak Manusia</title>
+<style>
+:root{--green:#287d6d;--green-dark:#1e665a;--mint:#e2f0e8;--cream:#f6f7f2;--white:#fff;--navy:#172c32;--text:#52676a;--muted:#87948e;--border:#e3e9e3;--gold:#e9bd82;--shadow:0 15px 40px rgba(31,61,53,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--navy);line-height:1.6}
+button,a{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+
+/* NAVBAR */
+header{position:sticky;top:0;z-index:100;background:rgba(246,247,242,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.navbar{width:min(1120px,90%);margin:auto;height:76px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:18px;font-weight:900;letter-spacing:2px}.logo span{color:var(--green)}
+.nav-links{display:flex;gap:30px}
+.nav-links a{font-size:13px;font-weight:bold;color:var(--text);transition:.2s}.nav-links a:hover{color:var(--green)}
+.nav-button{border:none;background:var(--green);color:#fff;padding:11px 17px;border-radius:8px;font-size:12px;font-weight:bold}
+.menu-toggle{display:none;border:none;background:transparent;font-size:25px}
+
+/* HERO */
+.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:65px 0}
+.eyebrow{color:var(--green);font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,5vw,65px);line-height:1.13;letter-spacing:-3px;margin-bottom:22px}
+.hero h1 span{color:var(--green)}
+.hero p{max-width:480px;color:var(--text);font-size:14px;line-height:1.9;margin-bottom:27px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:8px;border:none;font-size:12px;font-weight:bold;transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 7px 20px rgba(40,125,109,.2)}.btn-primary:hover{background:var(--green-dark)}
+.btn-secondary{border:1px solid var(--border);color:var(--navy);background:#fff}
+.hero-art{min-height:390px;position:relative;display:grid;place-items:center;border-radius:48%;background:radial-gradient(circle,#dceee3,#edf3e9 65%,transparent 72%)}
+.brain{font-size:145px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 15px 15px rgba(40,100,80,.15))}
+.orbit{position:absolute;width:300px;height:220px;border:1px dashed #9cc6b1;border-radius:50%;animation:rotate 18s linear infinite}
+.orbit.two{width:240px;height:350px;animation-direction:reverse}
+.art-label{position:absolute;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:10px;font-weight:bold;color:var(--green);box-shadow:var(--shadow)}
+.art-label.left{left:0;bottom:80px}.art-label.right{right:0;top:75px}
+
+.brain-photo{width:min(300px,80%);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+.xray-stage img{width:100%;max-height:640px;object-fit:contain;display:block;border-radius:8px;background:#000}
+/* RINGKASAN */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:25px 0 80px}
+.fact-card{padding:23px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);transition:.3s}
+.fact-card:hover{transform:translateY(-5px)}
+.fact-card small{color:var(--green);font-weight:bold;letter-spacing:1px}
+.fact-card h3{font-size:18px;margin:7px 0}.fact-card p{font-size:12px;color:var(--text)}
+
+/* SECTION */
+section.content-section{padding:75px 0}
+.section-label{color:var(--green);font-size:10px;font-weight:bold;letter-spacing:2px}
+.section-title{font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-1.7px;margin:10px 0 15px}
+.section-desc{color:var(--text);font-size:13px;max-width:570px;line-height:1.8}
+
+/* FOTO ASLI */
+.photo-box{position:relative;margin:0 0 14px;border-radius:10px;overflow:hidden;background:#102026}
+.photo-box img{display:block;width:100%;height:190px;object-fit:contain;background:#102026}
+.photo-box figcaption{position:absolute;left:8px;bottom:8px;background:rgba(23,44,50,.82);color:#fff;font-size:9px;padding:3px 7px;border-radius:5px}
+.photo-box.missing{height:110px;display:grid;place-items:center;text-align:center;padding:8px;border:1px dashed #9cc6b1;color:var(--muted);font-size:10px;background:#eef3ee}
+.photo-box.missing img,.photo-box.missing figcaption{display:none}
+.photo-box.missing::before{content:"Foto belum tersedia"}
+
+/* X-RAY */
+.xray-section{padding:80px 0}
+.xray-layout{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:30px;align-items:start}
+.xray-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.xtab{padding:9px 14px;border-radius:7px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:11px;font-weight:bold}
+.xtab.active,.xtab:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.xray-stage{background:radial-gradient(circle at 50% 40%,#16385a,#06101c 75%);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.xray-stage svg{width:100%;height:auto;display:block}
+.xray-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:var(--text)}
+.xray-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.xray-panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.xray-panel .photo-box img{height:270px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chip{border:1px solid var(--border);background:#fff;border-radius:20px;padding:6px 11px;font-size:10px;font-weight:bold;color:var(--text)}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.xtag{display:inline-block;font-size:9px;font-weight:bold;letter-spacing:1px;padding:4px 9px;border-radius:20px;background:var(--mint);color:var(--green)}
+.xray-panel h3{font-size:22px;margin:10px 0 8px}
+.xray-panel p{font-size:12px;color:var(--text);line-height:1.8;margin-bottom:14px}
+.hs{cursor:pointer}
+.hs .ring{animation:ping 1.8s infinite;transform-box:fill-box;transform-origin:center}
+.hs.sel .ring{stroke-width:3.5}
+@keyframes ping{50%{transform:scale(1.5);opacity:.35}}
+
+/* MATERI */
+.tab-row{display:flex;gap:9px;margin:32px 0 22px;flex-wrap:wrap}
+.tab-button{padding:11px 17px;border-radius:7px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:12px;font-weight:bold;transition:.2s}
+.tab-button.active,.tab-button:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.material-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.material-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:23px;transition:.3s;animation:fadeUp .4s ease both}
+.material-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.material-symbol{width:48px;height:48px;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:23px;border-radius:12px;margin-bottom:17px}
+.material-card h3{margin-bottom:7px;font-size:18px}
+.material-card p{color:var(--text);font-size:12px;line-height:1.8}
+.material-detail{display:none;color:var(--text);font-size:12px;padding-top:13px;margin-top:13px;border-top:1px solid var(--border)}
+.material-card.open .material-detail{display:block;animation:fadeUp .3s ease}
+.expand-btn{border:none;background:transparent;color:var(--green);font-size:11px;font-weight:bold;margin-top:15px}
+
+/* ALUR */
+.flow-section{padding:75px 0;background:var(--navy);color:#fff}
+.flow-section .section-title{color:#fff}.flow-section .section-desc{color:#b9cbc4}
+.flow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:42px}
+.flow-item{position:relative;text-align:center;padding:16px 12px 18px;border:1px solid #355057;background:#1d3940;border-radius:10px;transition:.3s}
+.flow-item:hover{background:#28544c;transform:translateY(-5px)}
+.flow-item .number{color:#a9cdbc;font-size:10px;font-weight:bold}
+.flow-photo{width:100%;height:110px;object-fit:cover;border-radius:8px;display:block;margin:10px 0 12px;border:1px solid rgba(255,255,255,.12);background:#102026}
+.flow-item h3{font-size:13px}
+.flow-item p{margin-top:6px;color:#b9cbc4;font-size:10px}
+
+/* SIMULASI */
+.simulation-section{padding:85px 0}
+.simulation-card{display:grid;grid-template-columns:235px 1fr;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:32px;box-shadow:var(--shadow)}
+.sim-sidebar{padding:25px 17px;background:#edf3ed;border-right:1px solid var(--border)}
+.sim-sidebar h4{font-size:10px;color:var(--muted);letter-spacing:1px;margin:0 0 15px 7px}
+.scenario-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:12px 9px;margin-bottom:7px;color:var(--navy);transition:.2s}
+.scenario-btn:hover{background:#fff}
+.scenario-btn.active{background:#fff;border-color:#dce7de;box-shadow:0 4px 12px rgba(42,78,61,.07)}
+.scenario-icon{width:32px;height:32px;display:grid;place-items:center;background:#dcece1;border-radius:8px;font-size:11px;font-weight:bold;color:var(--green)}
+.scenario-btn strong{display:block;font-size:11px}
+.scenario-btn small{display:block;color:var(--muted);font-size:9px}
+.sim-tip{margin-top:30px;padding:13px 8px;border-top:1px solid #dce5dc;color:var(--text);font-size:10px}
+.sim-main{padding:25px;min-width:0}
+.sim-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9px;font-weight:bold;letter-spacing:1px;color:var(--muted);margin-bottom:16px}
+.sim-live{color:var(--green)}
+.sim-route{display:inline-block;margin-bottom:14px;padding:6px 11px;border-radius:7px;background:var(--mint);color:var(--green);font-size:10px;font-weight:bold;letter-spacing:.4px}
+.path-area{padding:15px 13px;border:1px solid var(--border);border-radius:9px;background:#fafcf9}
+.path-nodes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.path-node{text-align:center;font-size:9px;color:#94a29b;transition:.3s}
+.path-marker{width:26px;height:26px;display:grid;place-items:center;margin:0 auto 7px;border:1px solid #dce5de;border-radius:50%;background:#fff;font-size:10px;font-weight:bold;transition:.3s}
+.path-node.done .path-marker{background:var(--mint);color:var(--green);border-color:#b9d7c7}
+.path-node.current .path-marker{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 0 0 5px rgba(40,125,109,.12);animation:nodePulse 1.5s infinite}
+.path-node.current{color:var(--green);font-weight:bold}
+.path-node span:last-child{display:block;line-height:1.4}
+.sim-description{display:flex;gap:15px;margin:22px 0;min-height:86px}
+.step-number{font-size:34px;line-height:1;color:#b7d3c5;font-weight:900}
+.step-info small{color:var(--green);font-size:9px;font-weight:bold;letter-spacing:1px}
+.step-info h3{font-size:17px;margin:4px 0}
+.step-info p{max-width:570px;color:var(--text);font-size:11px;line-height:1.8}
+.sim-controls{border-top:1px solid var(--border);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step-progress{display:flex;gap:5px}
+.step-dot{width:7px;height:7px;border-radius:50%;background:#dce5de}
+.step-dot.active{width:20px;border-radius:10px;background:var(--green)}
+.control-buttons{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.control-buttons .btn{padding:10px 12px;font-size:10px}
+.control-buttons button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* GAME REFLEKS */
+.game-section{padding:80px 0}
+.game-card{max-width:850px;margin:30px auto 0;background:#fff;border:1px solid var(--border);border-radius:13px;padding:24px;box-shadow:var(--shadow)}
+.game-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.gstat{background:#f2f7f2;border-radius:9px;padding:10px;text-align:center}
+.gstat small{display:block;font-size:9px;color:var(--muted);font-weight:bold;letter-spacing:1px}
+.gstat strong{font-size:20px;color:var(--green)}
+.reflex-pad{width:100%;min-height:240px;border:none;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;user-select:none;touch-action:manipulation;transition:background .15s}
+.reflex-pad b{font-size:clamp(28px,6vw,44px)}
+.reflex-pad small{font-size:12px;opacity:.9}
+.reflex-pad.idle{background:var(--green)}.reflex-pad.waiting{background:#c9604c}.reflex-pad.ready{background:#2fb26a}.reflex-pad.early{background:#d79a3b}.reflex-pad.result{background:var(--navy)}
+.reflex-log{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rlog{background:var(--mint);color:var(--green);font-size:11px;font-weight:bold;padding:6px 11px;border-radius:20px}
+.game-note{margin-top:16px;font-size:11px;color:var(--text);line-height:1.8;background:var(--cream);border-radius:9px;padding:12px}
+
+/* KUIS */
+.quiz-section{padding:80px 0;background:#eaf1e9}
+.quiz-card{max-width:850px;margin:30px auto 0;padding:28px;background:#fff;border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:bold;color:var(--muted)}
+.score-pill{background:var(--mint);color:var(--green);padding:7px 12px;border-radius:30px}
+.progress-track{height:6px;border-radius:10px;background:#edf1ec;margin:15px 0 25px;overflow:hidden}
+.progress-fill{width:0;height:100%;border-radius:10px;background:var(--green);transition:.4s}
+.question-meta{display:flex;justify-content:space-between;margin-bottom:12px}
+.question-meta span{font-size:9px;color:var(--green);font-weight:bold}
+.question-area h3{font-size:19px;margin-bottom:20px}
+.answer-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer-option{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;border:1px solid var(--border);background:#fff;border-radius:8px;color:var(--navy);font-size:12px;transition:.2s}
+.answer-option:hover:not(:disabled){border-color:var(--green);background:#f5faf6}
+.answer-option.selected{background:var(--mint);border-color:var(--green)}
+.answer-option.correct{background:#e4f5e9;border-color:#55a578;color:#216c43}
+.answer-option.wrong{background:#fff0ed;border-color:#dd8779;color:#a84e40}
+.answer-option:disabled{cursor:default}
+.option-letter{width:25px;height:25px;display:grid;place-items:center;border-radius:6px;background:#edf2ed;font-weight:bold;flex-shrink:0}
+.answer-feedback{margin-top:17px;padding:13px;border-radius:8px;font-size:11px;line-height:1.7}
+.answer-feedback.good{background:#e7f5eb;color:#256c43}.answer-feedback.bad{background:#fff0ed;color:#9a5043}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px}
+.quiz-hint{font-size:10px;color:var(--muted)}
+.quiz-result{text-align:center;padding:25px 10px}
+.result-icon{font-size:48px;color:var(--green)}
+.quiz-result h3{font-size:25px;margin:10px 0}
+.result-score{color:var(--green);font-size:50px;font-weight:900;margin:8px 0}
+.result-score span{font-size:18px;color:var(--muted)}
+.quiz-result p{color:var(--text);font-size:12px;margin-bottom:18px}
+.result-detail{font-size:12px;color:var(--muted);margin-bottom:20px}
+
+/* PERAYAAN */
+.celebration{position:fixed;inset:0;z-index:500;display:none;place-items:center;padding:20px;background:rgba(15,39,35,.78);backdrop-filter:blur(8px);overflow:hidden}
+.celebration.show{display:grid;animation:fadeIn .3s ease}
+.celebration-card{position:relative;z-index:2;width:min(480px,100%);text-align:center;padding:40px 25px;border-radius:20px;background:#f8fbf5;box-shadow:0 25px 80px rgba(0,0,0,.2);animation:pop .55s cubic-bezier(.2,.8,.2,1)}
+.celebration-card .star{font-size:50px;color:#d4a45d;animation:spin 5s linear infinite}
+.celebration-card h2{color:var(--green);font-size:clamp(28px,6vw,38px);line-height:1.2;margin:13px 0}
+.celebration-card p{color:var(--text);font-size:12px;margin:12px 0 20px}
+.celebration-card .points{font-size:42px;font-weight:900;color:var(--green);margin-bottom:18px}
+.confetti{position:absolute;top:-20px;width:10px;height:15px;opacity:.9;animation:confettiFall var(--duration) linear forwards;animation-delay:var(--delay)}
+.confetti.round{border-radius:50%;width:9px;height:9px}
+
+/* FOOTER */
+footer{background:var(--navy);color:#c4d3cd;padding:23px 0;font-size:10px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px}
+
+/* ANIMASI */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-17px)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes nodePulse{50%{box-shadow:0 0 0 7px rgba(40,125,109,.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:300px}.brain{font-size:115px}
+.facts{grid-template-columns:1fr}.material-grid{grid-template-columns:1fr 1fr}.flow-grid{grid-template-columns:repeat(3,1fr)}
+.simulation-card{grid-template-columns:1fr}
+.sim-sidebar{display:flex;flex-wrap:wrap;gap:6px;border-right:none;border-bottom:1px solid var(--border)}
+.sim-sidebar h4,.sim-tip{width:100%}.scenario-btn{width:calc(50% - 4px);margin:0}
+.xray-layout{grid-template-columns:1fr}.xray-stage{max-width:360px;margin:auto}
+}
+@media(max-width:550px){
+.navbar{height:65px}.menu-toggle{display:block}.nav-button{display:none}
+.nav-links{display:none;position:absolute;top:65px;left:0;width:100%;padding:20px 5%;flex-direction:column;gap:15px;background:var(--cream);border-bottom:1px solid var(--border)}
+.nav-links.open{display:flex}
+.hero h1{font-size:43px}.material-grid{grid-template-columns:1fr}.flow-grid{grid-template-columns:1fr 1fr}
+.sim-main{padding:16px}.path-nodes{gap:3px}.path-node{font-size:8px}.path-marker{width:23px;height:23px}
+.sim-controls{align-items:flex-start;flex-direction:column}.control-buttons{width:100%}.control-buttons .btn{flex:1}
+.answer-list{grid-template-columns:1fr}.quiz-card{padding:18px}.quiz-actions{align-items:stretch;flex-direction:column}
+.footer-inner{flex-direction:column}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+    <span></span>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <div class="nav-links" id="navLinks">
+        <a href="#xray">X-Ray</a>
+        <a href="#materi">Materi</a>
+        <a href="#alur">Alur Gerak</a>
+        <a href="#simulasi">Simulasi</a>
+        <a href="#game">Game Refleks</a>
+        <a href="#kuis">Kuis</a>
+    </div>
+    <a href="#kuis" class="nav-button">Uji Pemahaman ↗</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero container">
+    <div>
+        
+        <h1>Kenali cara tubuh <span>menerima</span> dan <span>bergerak.</span></h1>
+        <p>Pernah berpikir bagaimana tangan bisa mengambil buku, atau kenapa tubuh langsung bereaksi saat menerima rangsangan? Yuk, pelajari cara kerja sistem saraf dan sistem gerak manusia.</p>
+        <div class="hero-actions">
+            <a href="#xray" class="btn btn-primary">Lihat X-Ray ↓</a>
+            <a href="#materi" class="btn btn-secondary">Mulai Belajar</a>
+            <a href="#game" class="btn btn-secondary"> Game Refleks</a>
+        </div>
+    </div>
+    <div class="hero-art">
+        <div class="orbit"></div><div class="orbit two"></div>
+        <img class="brain-photo" src="foto/otak.jpg" alt="Foto asli otak manusia" onerror="this.outerHTML='<div class=&quot;brain&quot;>🧠</div>'">
+        <div class="art-label left">SISTEM SARAF</div>
+        <div class="art-label right">RESPONS GERAK</div>
+    </div>
+</section>
+
+<div class="facts container">
+    <div class="fact-card"><small>01 / SISTEM SARAF</small><h3>Pusat pengendali tubuh</h3><p>Menerima rangsangan, mengolah informasi, dan mengatur respons.</p></div>
+    <div class="fact-card"><small>02 / SISTEM GERAK</small><h3>Alat gerak manusia</h3><p>Tulang, sendi, dan otot bekerja sama menghasilkan gerakan.</p></div>
+    <div class="fact-card"><small>03 / HUBUNGAN</small><h3>Rangsangan menjadi gerakan</h3><p>Sistem saraf mengatur respons yang dilakukan oleh tubuh.</p></div>
+</div>
+
+<!-- X-RAY -->
+<section class="xray-section container" id="xray">
+    <div class="section-label">00 / LIHAT DARI DALAM</div>
+    <h2 class="section-title">Tubuh manusia<br>dalam tampilan X-ray.</h2>
+    <p class="section-desc">Pilih lapisan tulang, sendi, atau saraf. Klik titik bercahaya atau tombol nama bagian untuk membaca penjelasan dan melihat foto aslinya.</p>
+    <div class="xray-layout">
+        <div>
+            <div class="xray-tabs">
+                <button class="xtab active" data-view="all">Semua</button>
+                <button class="xtab" data-view="tulang">Tulang</button>
+                <button class="xtab" data-view="sendi">Sendi</button>
+                <button class="xtab" data-view="saraf">Saraf</button>
+            </div>
+            <div class="xray-stage" id="xrayStage"></div>
+            <div class="xray-legend">
+                <span><i style="background:#d8ecff"></i>Tulang</span>
+                <span><i style="background:#ffc857"></i>Sendi</span>
+                <span><i style="background:#4dffa0"></i>Saraf</span>
+                <span>· Ilustrasi bergaya X-ray</span>
+            </div>
+        </div>
+        <div class="xray-panel">
+            <div class="chips" id="xChips"></div>
+            <span class="xtag" id="xTag"></span>
+            <h3 id="xTitle"></h3>
+            <p id="xDesc"></p>
+            <div id="xPhoto"></div>
+        </div>
+    </div>
+</section>
+
+<!-- MATERI -->
+<section class="content-section container" id="materi">
+    <div class="section-label">01 / KENALI BAGIANNYA</div>
+    <h2 class="section-title">Materi yang perlu<br>kamu pahami.</h2>
+    <p class="section-desc">Pilih kelompok materi di bawah ini. Klik tombol pada setiap kartu untuk membaca penjelasan dan contoh dalam kehidupan sehari-hari.</p>
+    <div class="tab-row">
+        <button class="tab-button active" data-tab="saraf">Sistem Saraf</button>
+        <button class="tab-button" data-tab="gerak">Sistem Gerak</button>
+        <button class="tab-button" data-tab="kelainan">Kelainan Tulang</button>
+        <button class="tab-button" data-tab="hubungan">Hubungan Keduanya</button>
+    </div>
+    <div class="material-grid" id="materialGrid"></div>
+</section>
+
+<!-- ALUR -->
+<section class="flow-section" id="alur">
+<div class="container">
+    <div class="section-label">02 / DARI RANGSANGAN KE GERAKAN</div>
+    <h2 class="section-title">Semua dimulai dari<br>sebuah rangsangan.</h2>
+    <p class="section-desc">Informasi diterima oleh reseptor, diteruskan melalui jalur saraf, diproses, lalu tubuh memberikan respons melalui efektor seperti otot.</p>
+    <div class="flow-grid">
+        <div class="flow-item"><span class="number">01</span><img class="flow-photo" src="foto/rangsangan.jpg" alt="Foto asli rangsangan cahaya lampu" loading="lazy"><h3>Rangsangan</h3><p>Perubahan dari lingkungan.</p></div>
+        <div class="flow-item"><span class="number">02</span><img class="flow-photo" src="foto/reseptor.jpg" alt="Foto asli mata manusia sebagai reseptor" loading="lazy"><h3>Reseptor</h3><p>Menerima rangsangan.</p></div>
+        <div class="flow-item"><span class="number">03</span><img class="flow-photo" src="foto/saraf-tepi.jpg" alt="Foto asli jalur saraf tepi manusia" loading="lazy"><h3>Jalur Saraf</h3><p>Menghantarkan informasi.</p></div>
+        <div class="flow-item"><span class="number">04</span><img class="flow-photo" src="foto/otak.jpg" alt="Foto asli otak manusia sebagai pusat pengolahan" loading="lazy"><h3>Pengolahan</h3><p>Otak atau sumsum tulang belakang.</p></div>
+        <div class="flow-item"><span class="number">05</span><img class="flow-photo" src="foto/otot.jpg" alt="Foto asli otot sebagai efektor" loading="lazy"><h3>Efektor</h3><p>Otot menghasilkan respons.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- SIMULASI -->
+<section class="simulation-section container" id="simulasi">
+    <div class="section-label">03 / COBA SENDIRI</div>
+    <h2 class="section-title">Lihat prosesnya<br>selangkah demi selangkah.</h2>
+    <p class="section-desc">Bandingkan proses gerak sadar dan gerak refleks. Pilih situasi, kemudian jalankan simulasinya.</p>
+    <div class="simulation-card">
+        <aside class="sim-sidebar">
+            <h4>PILIH SIMULASI</h4>
+            <button class="scenario-btn active" data-scenario="sadar">
+                <span class="scenario-icon">01</span>
+                <span><strong>Mengambil Buku</strong><small>Gerak Sadar</small></span>
+            </button>
+            <button class="scenario-btn" data-scenario="refleks">
+                <span class="scenario-icon">02</span>
+                <span><strong>Menarik Tangan</strong><small>Gerak Refleks</small></span>
+            </button>
+            <div class="sim-tip"><strong>Catatan:</strong> Simulasi refleks hanya berupa penjelasan alur proses. Tidak perlu mencoba rangsangan panas secara langsung.</div>
+        </aside>
+        <div class="sim-main">
+            <div class="sim-top">
+                <span class="sim-live">● PENJELASAN LANGKAH</span>
+                <span id="simulationCounter">LANGKAH 01 / 05</span>
+            </div>
+            <div class="sim-route" id="simRoute">Rangsangan: BUKU TERLIHAT → Respons: TANGAN MENGAMBIL</div>
+            <div class="path-area"><div class="path-nodes" id="pathNodes"></div></div>
+            <div class="sim-description">
+                <div class="step-number" id="stepNumber">01</div>
+                <div class="step-info">
+                    <small id="stepCategory">RANGSANGAN</small>
+                    <h3 id="stepTitle">Mata melihat buku</h3>
+                    <p id="stepDescription">Cahaya dari buku diterima oleh mata.</p>
+                </div>
+            </div>
+            <div class="sim-controls">
+                <div class="step-progress" id="stepProgress"></div>
+                <div class="control-buttons">
+                    <button class="btn btn-secondary" id="prevBtn" disabled>← Sebelumnya</button>
+                    <button class="btn btn-secondary" id="resetBtn">↻ Ulangi</button>
+                    <button class="btn btn-primary" id="nextBtn">Berikutnya →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GAME REFLEKS -->
+<section class="game-section" id="game">
+<div class="container">
+    <div class="section-label">GAME / UJI RESPONSMU</div>
+    <h2 class="section-title">Secepat apa<br>refleksmu?</h2>
+    <p class="section-desc">Tunggu kotak berubah hijau, lalu tekan secepat mungkin (klik, sentuh, atau tekan Spasi). Mainkan 5 ronde dan lihat rata-ratamu.</p>
+    <div class="game-card">
+        <div class="game-stats">
+            <div class="gstat"><small>RONDE</small><strong id="gRound">0/5</strong></div>
+            <div class="gstat"><small>TERBAIK</small><strong id="gBest">-</strong></div>
+            <div class="gstat"><small>RATA-RATA</small><strong id="gAvg">-</strong></div>
+        </div>
+        <button class="reflex-pad idle" id="reflexPad" type="button"><b>MULAI</b><small>Klik atau tekan Spasi untuk memulai</small></button>
+        <div class="reflex-log" id="reflexLog"></div>
+        <div class="game-note"><strong>Tahukah kamu?</strong> Game ini mengukur waktu reaksi lewat jalur gerak sadar: mata → otak → otot (rata-rata sekitar 200–300 ms). Refleks sebenarnya, misalnya menarik tangan dari benda panas, lebih cepat karena diproses di sumsum tulang belakang tanpa menunggu otak.</div>
+    </div>
+</div>
+</section>
+
+<!-- KUIS -->
+<section class="quiz-section" id="kuis">
+<div class="container">
+    <div class="section-label">04 / CEK PEMAHAMANMU</div>
+    <h2 class="section-title">Sudah sampai mana<br>pemahamanmu?</h2>
+    <p class="section-desc">Jawab lima soal berikut. Setiap jawaban benar mendapatkan 20 poin. Kumpulkan nilai terbaikmu!</p>
+    <div class="quiz-card">
+        <div class="quiz-top">
+            <span id="questionProgress">PERTANYAAN 01 DARI 05</span>
+            <span class="score-pill">SKOR <strong id="liveScore">0</strong> / 100</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+        <div id="questionArea">
+            <div class="question-meta"><span>PILIHAN GANDA</span><span>+20 POIN</span></div>
+            <h3 id="questionText"></h3>
+            <div class="answer-list" id="answerList"></div>
+            <div class="answer-feedback" id="answerFeedback" hidden></div>
+            <div class="quiz-actions">
+                <span class="quiz-hint" id="quizHint">Pilih satu jawaban yang paling tepat.</span>
+                <button class="btn btn-primary" id="checkAnswer" disabled>Periksa Jawaban →</button>
+            </div>
+        </div>
+        <div class="quiz-result" id="quizResult" hidden>
+            <div class="result-icon">✦</div>
+            <h3 id="resultTitle">Latihan selesai!</h3>
+            <div class="result-score"><span id="finalScore">0</span><span>/ 100</span></div>
+            <p id="resultMessage"></p>
+            <div class="result-detail" id="resultDetail"></div>
+            <button class="btn btn-primary" id="retryQuiz">Coba Lagi ↻</button>
+        </div>
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-inner">
+    <span>Sistem Saraf &amp; Sistem Gerak Manusia</span>
+    
+</div>
+</footer>
+
+<div class="celebration" id="celebration">
+    <div id="confettiLayer"></div>
+    <div class="celebration-card">
+        <div class="star">✦</div>
+        <div class="section-label">HASIL SEMPURNA</div>
+        <h2>YEAAYYY KAMU<br>BENAR SEMUA!</h2>
+        <p>Keren! Kamu berhasil menjawab semua pertanyaan dengan benar. Pertahankan semangat belajarmu!</p>
+        <div class="points">100 / 100</div>
+        <button class="btn btn-primary" id="closeCelebration">Lihat Hasil</button>
+    </div>
+</div>
+
+<script>
+/* NAVIGASI */
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+menuToggle.addEventListener("click",()=>navLinks.classList.toggle("open"));
+navLinks.querySelectorAll("a").forEach(l=>l.addEventListener("click",()=>navLinks.classList.remove("open")));
+
+/* FOTO ASLI: simpan di folder "foto" di samping file HTML ini */
+function photoHTML(title,file){
+    return `<figure class="photo-box" data-file="${file}"><img src="${file.startsWith('http')?file:'foto/'+file}" alt="Foto asli ${title}" loading="lazy" onerror="this.parentNode.classList.add('missing')"><figcaption>Foto asli · ${title} · Wikimedia Commons</figcaption></figure>`;
+}
+const matPhotos={
+    "Otak":"otak.jpg","Sumsum Tulang Belakang":"sumsum.jpg","Saraf Tepi":"saraf-tepi.jpg",
+    "Tulang":"tengkorak.jpg","Sendi":"sendi-lutut.jpg","Otot":"otot.jpg","Rangsangan Menjadi Gerakan":"refleks.jpg",
+    "Skoliosis":"kelainan-skoliosis.jpg","Kifosis":"kelainan-kifosis.jpg","Lordosis":"kelainan-lordosis.jpg",
+    "Osteoporosis":"kelainan-osteoporosis.jpg","Rakitis":"kelainan-rakitis.jpg","Fraktura (Patah Tulang)":"kelainan-fraktura.jpg"
+};
+
+/* MATERI */
+const materials={
+    saraf:[
+        {icon:"",title:"Otak",summary:"Pusat pengolahan informasi dan koordinasi tubuh.",
+         detail:"Otak menerima dan mengolah informasi dari tubuh maupun lingkungan. Setelah informasi diproses, otak dapat mengirim perintah untuk mengatur gerakan yang dilakukan secara sadar.",
+         example:"Saat melihat buku di atas meja, otak mengenali buku lalu mengatur gerakan tangan untuk mengambilnya."},
+        {icon:"",title:"Sumsum Tulang Belakang",summary:"Menghantarkan impuls antara otak dan bagian tubuh.",
+         detail:"Sumsum tulang belakang menjadi jalur komunikasi antara otak dan bagian tubuh. Bagian ini juga menjadi pusat beberapa gerak refleks sehingga respons tertentu dapat terjadi dengan cepat.",
+         example:"Sumsum tulang belakang membantu meneruskan perintah gerak dan memproses beberapa respons refleks."},
+        {icon:"",title:"Saraf Tepi",summary:"Menghubungkan sistem saraf pusat dengan bagian tubuh.",
+         detail:"Saraf tepi membawa informasi sensorik menuju sistem saraf pusat dan membawa perintah motorik menuju bagian tubuh.",
+         example:"Saraf membawa informasi sentuhan dari kulit dan mengirim perintah agar otot tangan bergerak."}
+    ],
+    gerak:[
+        {icon:"",title:"Tulang",summary:"Menopang tubuh dan melindungi organ.",
+         detail:"Tulang membentuk rangka tubuh, melindungi organ penting, dan menjadi tempat melekatnya otot.",
+         example:"Tulang tengkorak melindungi otak, sedangkan tulang kaki membantu menopang tubuh."},
+        {icon:"",title:"Sendi",summary:"Menghubungkan tulang dan memungkinkan gerakan.",
+         detail:"Sendi merupakan bagian tempat bertemunya dua tulang atau lebih. Bentuk sendi memengaruhi arah gerakan.",
+         example:"Sendi siku memungkinkan lengan ditekuk dan diluruskan."},
+        {icon:"",title:"Otot",summary:"Berkontraksi dan relaksasi untuk menghasilkan gerakan.",
+         detail:"Otot bekerja dengan cara berkontraksi dan relaksasi. Otot menarik tulang sehingga bagian tubuh dapat bergerak.",
+         example:"Otot lengan bekerja saat tangan mengangkat atau mengambil buku."}
+    ],
+    kelainan:[
+        {icon:"",title:"Skoliosis",summary:"Tulang belakang melengkung ke samping kanan atau kiri.",
+         detail:"Skoliosis adalah kelainan bentuk tulang belakang yang melengkung ke arah samping sehingga tampak menyerupai huruf S atau C. Kondisi ini dapat disebabkan oleh kebiasaan duduk dengan posisi miring, membawa beban berat di satu sisi bahu, atau faktor pertumbuhan tulang.",
+         example:"Kebiasaan menulis sambil memiringkan tubuh dalam waktu lama dapat memicu lengkungan tulang belakang ke samping."},
+        {icon:"",title:"Kifosis",summary:"Tulang belakang melengkung berlebihan ke belakang (membungkuk).",
+         detail:"Kifosis terjadi ketika tulang belakang bagian punggung atas melengkung terlalu jauh ke belakang sehingga tubuh tampak membungkuk. Kelainan ini bisa dipicu oleh kebiasaan duduk membungkuk, pengeroposan tulang, atau infeksi pada tulang belakang.",
+         example:"Membaca buku atau menatap layar gawai dengan posisi punggung membungkuk terus-menerus meningkatkan risiko kifosis."},
+        {icon:"",title:"Lordosis",summary:"Tulang belakang bagian pinggang melengkung berlebihan ke depan.",
+         detail:"Lordosis adalah kelainan tulang belakang di area pinggang (lumbal) yang melengkung terlalu menjorok ke depan, sehingga perut tampak lebih maju ke depan dan punggung bawah tertarik ke dalam.",
+         example:"Postur berdiri atau duduk yang mendorong pinggang ke depan secara berlebihan serta beban berlebih pada perut dapat menyebabkan lordosis."},
+        {icon:"",title:"Osteoporosis",summary:"Pengeroposan tulang akibat berkurangnya kepadatan mineral tulang.",
+         detail:"Osteoporosis membuat jaringan di dalam tulang menjadi berpori, tipis, dan rapuh karena tubuh kekurangan kalsium maupun vitamin D serta menurunnya massa tulang seiring bertambahnya usia. Akibatnya tulang mudah retak atau patah meski hanya terkena benturan ringan.",
+         example:"Pada lansia dengan osteoporosis, ruas tulang belakang dapat mengalami keretakan atau pemampatan akibat menopang berat badan."},
+        {icon:"",title:"Rakitis",summary:"Kelainan pertumbuhan tulang anak akibat kekurangan vitamin D.",
+         detail:"Rakitis disebabkan oleh kekurangan vitamin D, kalsium, atau fosfor pada masa pertumbuhan anak sehingga tulang menjadi lunak dan tidak kuat menahan berat tubuh. Tulang tungkai pun melengkung menyerupai huruf O atau X.",
+         example:"Kurangnya paparan sinar matahari pagi dan asupan makanan kaya vitamin D serta kalsium pada anak dapat memicu kaki berbentuk huruf O."},
+        {icon:"",title:"Fraktura (Patah Tulang)",summary:"Kondisi retak atau patahnya tulang akibat benturan keras.",
+         detail:"Fraktura terjadi ketika tulang menerima tekanan atau benturan yang lebih kuat daripada daya tahan tulang, misalnya akibat jatuh, cedera olahraga, atau kecelakaan. Patah tulang terbagi menjadi fraktura tertutup (tidak menembus kulit) dan fraktura terbuka (menembus kulit).",
+         example:"Terjatuh keras saat berolahraga atau kecelakaan dapat menyebabkan retak atau patahnya tulang kering dan tulang betis."}
+    ],
+    hubungan:[
+        {icon:"",title:"Rangsangan Menjadi Gerakan",summary:"Sistem saraf mengatur respons tubuh.",
+         detail:"Rangsangan diterima oleh reseptor. Informasi diteruskan melalui jalur saraf dan diproses oleh sistem saraf pusat. Selanjutnya, perintah menuju efektor seperti otot sehingga muncul respons.",
+         example:"Saat melihat buku, mata menerima rangsangan cahaya, otak memproses informasi, lalu otot lengan bekerja untuk mengambil buku."}
+    ]
+};
+
+const materialGrid=document.getElementById("materialGrid");
+
+function renderMaterials(category){
+    materialGrid.innerHTML="";
+    materials[category].forEach(item=>{
+        const card=document.createElement("article");
+        card.className="material-card";
+        card.innerHTML=`
+            ${photoHTML(item.title,matPhotos[item.title])}
+            ${item.icon?`<div class="material-symbol">${item.icon}</div>`:""}
+            <h3>${item.title}</h3>
+            <p>${item.summary}</p>
+            <div class="material-detail">
+                <strong>Penjelasan:</strong> ${item.detail}<br><br>
+                <strong>Contoh:</strong> ${item.example}
+            </div>
+            <button class="expand-btn" type="button">Baca Penjelasan +</button>`;
+        const btn=card.querySelector(".expand-btn");
+        btn.addEventListener("click",()=>{
+            card.classList.toggle("open");
+            btn.textContent=card.classList.contains("open")?"Tutup Penjelasan −":"Baca Penjelasan +";
+        });
+        materialGrid.appendChild(card);
+    });
+}
+
+document.querySelectorAll(".tab-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+        document.querySelectorAll(".tab-button").forEach(t=>t.classList.remove("active"));
+        button.classList.add("active");
+        renderMaterials(button.dataset.tab);
+    });
+});
+renderMaterials("saraf");
+
+/* SIMULASI GERAK */
+const simulations={
+    sadar:{
+        source:"BUKU TERLIHAT",target:"TANGAN MENGAMBIL",
+        steps:[
+            {path:"Mata / Retina",category:"RANGSANGAN",title:"Mata melihat buku",description:"Cahaya yang dipantulkan buku masuk ke mata. Retina menjadi bagian yang menerima rangsangan cahaya."},
+            {path:"Saraf Optik",category:"INFORMASI SARAF",title:"Informasi diteruskan",description:"Impuls dari retina diteruskan melalui saraf optik menuju otak."},
+            {path:"Otak",category:"PENGOLAHAN",title:"Otak mengolah informasi",description:"Otak mengenali buku dan menentukan gerakan yang akan dilakukan. Setelah itu, otak mengirim perintah gerak."},
+            {path:"Sumsum Tulang Belakang",category:"PERINTAH GERAK",title:"Perintah diteruskan",description:"Perintah dari otak diteruskan melalui sumsum tulang belakang dan saraf motorik menuju otot lengan."},
+            {path:"Otot Tangan",category:"RESPONS",title:"Tangan mengambil buku",description:"Otot lengan dan tangan bekerja sehingga tangan dapat meraih, menggenggam, dan mengangkat buku."}
+        ]
+    },
+    refleks:{
+        source:"RANGSANGAN PANAS",target:"TANGAN MENJAUH",
+        steps:[
+            {path:"Reseptor Kulit",category:"RANGSANGAN",title:"Kulit menerima rangsangan",description:"Dalam ilustrasi ini, kulit menerima rangsangan panas. Reseptor pada kulit mendeteksi perubahan tersebut."},
+            {path:"Saraf Sensorik",category:"INFORMASI SARAF",title:"Impuls saraf dibawa",description:"Saraf sensorik membawa informasi dari reseptor kulit menuju sumsum tulang belakang."},
+            {path:"Sumsum Tulang Belakang",category:"PENGOLAHAN CEPAT",title:"Respons diproses",description:"Pada gerak refleks tertentu, sumsum tulang belakang dapat memproses respons dengan cepat tanpa menunggu perintah sadar dari otak."},
+            {path:"Saraf Motorik",category:"PERINTAH GERAK",title:"Perintah menuju otot",description:"Sumsum tulang belakang meneruskan perintah melalui saraf motorik menuju otot yang bertugas menarik tangan."},
+            {path:"Otot Tangan",category:"RESPONS",title:"Tangan ditarik menjauh",description:"Otot berkontraksi sehingga tangan bergerak menjauh dari sumber rangsangan."}
+        ]
+    }
+};
+
+let activeScenario="sadar",activeStep=0;
+const simRoute=document.getElementById("simRoute");
+const pathNodes=document.getElementById("pathNodes");
+const stepNumber=document.getElementById("stepNumber");
+const stepCategory=document.getElementById("stepCategory");
+const stepTitle=document.getElementById("stepTitle");
+const stepDescription=document.getElementById("stepDescription");
+const simulationCounter=document.getElementById("simulationCounter");
+const nextBtn=document.getElementById("nextBtn");
+const prevBtn=document.getElementById("prevBtn");
+const resetBtn=document.getElementById("resetBtn");
+const stepProgress=document.getElementById("stepProgress");
+
+function renderSimulation(){
+    const sim=simulations[activeScenario];
+    const cur=sim.steps[activeStep];
+    const total=sim.steps.length;
+    stepNumber.textContent=String(activeStep+1).padStart(2,"0");
+    stepCategory.textContent=cur.category;
+    stepTitle.textContent=cur.title;
+    stepDescription.textContent=cur.description;
+    simulationCounter.textContent=`LANGKAH ${String(activeStep+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
+    simRoute.textContent=`Rangsangan: ${sim.source} → Respons: ${sim.target}`;
+
+    pathNodes.innerHTML="";
+    sim.steps.forEach((step,i)=>{
+        const node=document.createElement("div");
+        node.className="path-node";
+        if(i<activeStep)node.classList.add("done");
+        if(i===activeStep)node.classList.add("current");
+        node.innerHTML=`<span class="path-marker">${i<activeStep?"✓":i+1}</span><span>${step.path}</span>`;
+        pathNodes.appendChild(node);
+    });
+
+    stepProgress.innerHTML="";
+    sim.steps.forEach((s,i)=>{
+        const dot=document.createElement("span");
+        dot.className="step-dot";
+        if(i<=activeStep)dot.classList.add("active");
+        stepProgress.appendChild(dot);
+    });
+
+    prevBtn.disabled=activeStep===0;
+    nextBtn.textContent=activeStep===total-1?"Ulangi Simulasi ↻":"Berikutnya →";
+}
+
+document.querySelectorAll(".scenario-btn").forEach(button=>{
+    button.addEventListener("click",()=>{
+        activeScenario=button.dataset.scenario;
+        activeStep=0;
+        document.querySelectorAll(".scenario-btn").forEach(b=>b.classList.remove("active"));
+        button.classList.add("active");
+        renderSimulation();
+    });
+});
+nextBtn.addEventListener("click",()=>{
+    const total=simulations[activeScenario].steps.length;
+    activeStep=activeStep<total-1?activeStep+1:0;
+    renderSimulation();
+});
+prevBtn.addEventListener("click",()=>{if(activeStep>0)activeStep--;renderSimulation();});
+resetBtn.addEventListener("click",()=>{activeStep=0;renderSimulation();});
+renderSimulation();
+
+/* X-RAY INTERAKTIF */
+const XI=[
+ {id:'tengkorak',t:'tulang',n:'Tengkorak',p:[[178,40]],f:'tengkorak.jpg',d:'Tengkorak tersusun dari tulang-tulang yang menyatu dan melindungi otak serta organ penting pada kepala.'},
+ {id:'rusuk',t:'tulang',n:'Tulang Rusuk',p:[[120,150]],f:'tulang-rusuk.jpg',d:'Tulang rusuk membentuk sangkar yang melindungi jantung dan paru-paru. Rusuk juga ikut bergerak saat kita bernapas.'},
+ {id:'belakang',t:'tulang',n:'Tulang Belakang',p:[[150,215]],f:'tulang-belakang.jpg',d:'Tersusun dari ruas-ruas tulang (vertebra). Menopang tubuh, memberi kelenturan, dan melindungi sumsum tulang belakang yang berjalan di dalam salurannya.'},
+ {id:'paha',t:'tulang',n:'Tulang Paha',p:[[116,345],[184,345]],f:'tulang-paha.jpg',d:'Tulang paha adalah tulang terpanjang dan terkuat pada tubuh. Tulang ini menopang berat badan saat berdiri, berjalan, dan berlari.'},
+ {id:'bahu',t:'sendi',n:'Sendi Bahu',p:[[100,110],[200,110]],f:'sendi-bahu.jpg',d:'Sendi peluru: ujung tulang lengan atas berbentuk bola yang masuk ke cekungan tulang belikat, sehingga lengan dapat berputar ke segala arah.'},
+ {id:'siku',t:'sendi',n:'Sendi Siku',p:[[78,195],[222,195]],f:'sendi-siku.jpg',d:'Sendi engsel: hanya bergerak pada satu arah, yaitu menekuk dan meluruskan lengan, seperti engsel pintu.'},
+ {id:'pinggul',t:'sendi',n:'Sendi Pinggul',p:[[122,285],[178,285]],f:'sendi-pinggul.jpg',d:'Sendi peluru yang menghubungkan tulang paha dengan tulang panggul. Memungkinkan kaki bergerak ke depan, belakang, dan samping.'},
+ {id:'lutut',t:'sendi',n:'Sendi Lutut',p:[[115,400],[185,400]],f:'sendi-lutut.jpg',d:'Sendi engsel yang memungkinkan tungkai menekuk dan meluruskan. Sendi ini menahan beban besar saat berjalan dan melompat.'},
+ {id:'otak',t:'saraf',n:'Otak',p:[[150,38]],f:'otak.jpg',d:'Pusat pengolahan informasi dan pengendali gerak sadar. Otak menerima impuls dari reseptor, mengolahnya, lalu mengirim perintah ke otot.'},
+ {id:'sumsum',t:'saraf',n:'Sumsum Tulang Belakang',p:[[150,135]],f:'sumsum.jpg',d:'Jalur utama impuls antara otak dan tubuh, sekaligus pusat gerak refleks. Terlindungi di dalam saluran tulang belakang.'},
+ {id:'lengan',t:'saraf',n:'Saraf Lengan',p:[[66,240],[234,240]],f:'saraf-tepi.jpg',d:'Termasuk saraf tepi. Membawa informasi sentuhan dari kulit tangan ke sistem saraf pusat dan membawa perintah agar otot lengan bergerak.'},
+ {id:'iskiadika',t:'saraf',n:'Saraf Iskiadika',p:[[126,330],[174,330]],f:'saraf-iskiadika.jpg',d:'Saraf tepi terpanjang dan terbesar pada tubuh. Berjalan dari pinggang ke tungkai dan mengatur gerak serta rasa pada kaki.'}
+];
+const XCOL={tulang:'#d8ecff',sendi:'#ffc857',saraf:'#4dffa0'};
+const XLAB={tulang:'TULANG',sendi:'SENDI',saraf:'SARAF'};
+const MX=x=>300-x;
+const sd=fn=>fn(x=>x)+fn(MX);
+const ln=(a,b,c,d,w,col,o)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const pth=(d,col,w)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+function buildXray(){
+    const B='#d8ecff',G='#4dffa0',Y='#ffc857',S='#7fb4ff';
+
+    const sil='<ellipse cx="150" cy="44" rx="32" ry="38" fill="#7fb4ff" opacity=".10"/><rect x="106" y="92" width="88" height="206" rx="32" fill="#7fb4ff" opacity=".10"/>'
+        +sd(X=>ln(X(100),112,X(78),195,30,S,.1)+ln(X(78),195,X(60),270,26,S,.1)+ln(X(122),290,X(115),400,40,S,.1)+ln(X(115),400,X(112),520,32,S,.1));
+
+    let bone=`<ellipse cx="150" cy="42" rx="26" ry="30" fill="${B}" fill-opacity=".18" stroke="${B}" stroke-width="2.5"/>`
+        +'<ellipse cx="141" cy="42" rx="5" ry="6" fill="#06101c"/><ellipse cx="159" cy="42" rx="5" ry="6" fill="#06101c"/>'
+        +pth('M138 66 Q150 80 162 66',B,3)
+        +`<line x1="150" y1="84" x2="150" y2="258" stroke="${B}" stroke-width="9" stroke-dasharray="7 3" opacity=".9"/>`;
+    for(let i=0;i<6;i++){
+        const y=118+i*17;
+        bone+=sd(X=>pth(`M${X(150)} ${y} Q${X(192)} ${y-6} ${X(184)} ${y+26}`,B,3));
+    }
+    bone+=sd(X=>ln(X(150),100,X(102),108,4,B,.9)
+        +ln(X(100),110,X(78),195,8,B,.9)+ln(X(78),195,X(66),268,4,B,.9)+ln(X(83),195,X(60),268,4,B,.9)
+        +`<ellipse cx="${X(56)}" cy="284" rx="7" ry="14" fill="none" stroke="${B}" stroke-width="2.5"/>`
+        +ln(X(122),285,X(115),400,9,B,.9)+ln(X(115),400,X(112),520,7,B,.9)+ln(X(121),404,X(119),516,3,B,.9)
+        +ln(X(112),520,X(94),546,6,B,.9));
+    bone+=`<path d="M110 262 Q150 248 190 262 L184 302 Q150 322 116 302Z" fill="${B}" fill-opacity=".18" stroke="${B}" stroke-width="3"/>`;
+
+    const joint=XI.filter(i=>i.t==='sendi').map(i=>i.p).flat()
+        .concat([[60,268],[240,268],[112,520],[188,520]])
+        .map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${Y}" fill-opacity=".35" stroke="${Y}" stroke-width="2.5"/>`).join('');
+
+    let nerve=`<ellipse cx="150" cy="38" rx="18" ry="14" fill="${G}" fill-opacity=".2" stroke="${G}" stroke-width="2"/>`
+        +pth('M138 38 Q144 30 150 38 T162 38',G,1.5)
+        +`<line x1="150" y1="60" x2="150" y2="256" stroke="${G}" stroke-width="3"/>`
+        +sd(X=>pth(`M${X(150)} 118 Q${X(128)} 114 ${X(102)} 120 L${X(82)} 198 L${X(64)} 272`,G,2)
+            +pth(`M${X(150)} 256 Q${X(135)} 262 ${X(126)} 290 L${X(119)} 402 L${X(116)} 522 L${X(98)} 546`,G,2));
+    [135,160,185,210].forEach(y=>{nerve+=sd(X=>pth(`M${X(150)} ${y} Q${X(132)} ${y+3} ${X(120)} ${y+10}`,G,1.5));});
+
+    const hs=XI.map(i=>i.p.map(([x,y])=>
+        `<g class="hs" data-t="${i.t}" data-id="${i.id}"><circle class="ring" cx="${x}" cy="${y}" r="11" fill="none" stroke="${XCOL[i.t]}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.5" fill="${XCOL[i.t]}"/></g>`).join('')).join('');
+
+    document.getElementById('xrayStage').innerHTML=
+        '<svg viewBox="0 0 300 560" role="img" aria-label="Ilustrasi X-ray tubuh manusia: tulang, sendi, dan saraf">'
+        +'<defs><filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+        +`<g data-g="sil">${sil}</g><g data-g="tulang" filter="url(#glow)">${bone}</g>`
+        +`<g data-g="sendi" filter="url(#glow)">${joint}</g><g data-g="saraf" filter="url(#glow)">${nerve}</g><g>${hs}</g></svg>`;
+
+    document.querySelectorAll('#xrayStage .hs').forEach(g=>g.addEventListener('click',()=>selectX(g.dataset.id)));
+
+    // Jika foto X-ray asli tersedia (foto/xray-tubuh.jpg), pakai foto itu menggantikan ilustrasi
+    const im=new Image();
+    im.onload=()=>{
+        document.getElementById('xrayStage').innerHTML='<img src="foto/xray-tubuh.jpg" alt="Foto X-ray asli seluruh tubuh manusia">';
+        document.querySelector('.xray-legend').innerHTML='<span>Foto X-ray asli seluruh tubuh. Sumber: Wikimedia Commons (CC BY 2.0, Evangelopoulos dkk., 2009). Contoh kasus trauma dengan patah tulang paha.</span>';
+        document.querySelector('.xray-tabs').style.display='none';
+    };
+    im.src='foto/xray-tubuh.jpg';
+}
+
+let xSel='tengkorak';
+
+function selectX(id){
+    xSel=id;
+    const it=XI.find(i=>i.id===id);
+    document.getElementById('xTag').textContent=XLAB[it.t];
+    document.getElementById('xTitle').textContent=it.n;
+    document.getElementById('xDesc').textContent=it.d;
+    document.getElementById('xPhoto').innerHTML=photoHTML(it.n,it.f);
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.id===id));
+    document.querySelectorAll('#xrayStage .hs').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+}
+
+function setXView(v){
+    document.querySelectorAll('.xtab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+    document.querySelectorAll('#xrayStage [data-g]').forEach(g=>{
+        const k=g.dataset.g;
+        g.style.display=(k==='sil'||k==='tulang'||v==='all'||k===v)?'':'none';
+        if(k==='tulang')g.style.opacity=(v==='all'||v==='tulang')?1:.25;
+    });
+    document.querySelectorAll('#xrayStage .hs').forEach(g=>{
+        g.style.display=(v==='all'||g.dataset.t===v)?'':'none';
+    });
+    const list=XI.filter(i=>v==='all'||i.t===v);
+    const chips=document.getElementById('xChips');
+    chips.innerHTML='';
+    list.forEach(i=>{
+        const b=document.createElement('button');
+        b.type='button';b.className='chip';b.dataset.id=i.id;b.textContent=i.n;
+        b.addEventListener('click',()=>selectX(i.id));
+        chips.appendChild(b);
+    });
+    if(!list.some(i=>i.id===xSel))xSel=list[0].id;
+    selectX(xSel);
+}
+
+document.querySelectorAll('.xtab').forEach(b=>b.addEventListener('click',()=>setXView(b.dataset.view)));
+buildXray();
+setXView('all');
+
+/* GAME REFLEKS */
+(function(){
+    const pad=document.getElementById('reflexPad');
+    const log=document.getElementById('reflexLog');
+    const gR=document.getElementById('gRound');
+    const gB=document.getElementById('gBest');
+    const gA=document.getElementById('gAvg');
+    const TOTAL=5;
+    let st='idle',timer,t0,times=[],best=null;
+
+    try{best=parseInt(localStorage.getItem('reflexBest'))||null;}catch(e){}
+
+    function show(cls,big,small){
+        pad.className='reflex-pad '+cls;
+        pad.innerHTML='<b>'+big+'</b><small>'+small+'</small>';
+    }
+    function avg(){return times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):0;}
+    function update(){
+        gR.textContent=times.length+'/'+TOTAL;
+        gB.textContent=best?best+' ms':'-';
+        gA.textContent=times.length?avg()+' ms':'-';
+    }
+    function rate(a){
+        if(a<200)return 'Refleks super cepat!';
+        if(a<260)return 'Cepat';
+        if(a<340)return 'Normal';
+        return 'Perlu latihan fokus';
+    }
+    function start(){
+        st='waiting';
+        show('waiting','TUNGGU...','Jangan tekan dulu sampai kotak berubah hijau');
+        timer=setTimeout(()=>{
+            st='ready';t0=performance.now();
+            show('ready','SEKARANG!','Tekan secepatnya');
+        },1200+Math.random()*2800);
+    }
+    function act(){
+        if(st==='idle'||st==='done'){
+            times=[];log.innerHTML='';update();start();
+        }else if(st==='waiting'){
+            clearTimeout(timer);st='early';
+            show('early','TERLALU CEPAT!','Tunggu warna hijau. Tekan untuk mengulang ronde ini');
+        }else if(st==='ready'){
+            const rt=Math.round(performance.now()-t0);
+            times.push(rt);
+            if(!best||rt<best){best=rt;try{localStorage.setItem('reflexBest',rt);}catch(e){}}
+            const chip=document.createElement('span');
+            chip.className='rlog';
+            chip.textContent='Ronde '+times.length+': '+rt+' ms';
+            log.appendChild(chip);
+            update();
+            if(times.length>=TOTAL){
+                st='done';
+                show('result',avg()+' ms','Rata-rata · '+rate(avg())+' · tekan untuk main lagi');
+            }else{
+                st='result';
+                show('result',rt+' ms','Tekan untuk ronde berikutnya');
+            }
+        }else{
+            start();
+        }
+    }
+    pad.addEventListener('pointerdown',e=>{e.preventDefault();act();});
+    pad.addEventListener('keydown',e=>{
+        if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)act();}
+    });
+    update();
+})();
+
+/* KUIS INTERAKTIF */
+const questions=[
+    {question:"Bagian sistem saraf yang menjadi pusat pengolahan informasi adalah ...",options:["Saraf tepi","Otak","Otot","Sendi"],answer:1,explanation:"Otak merupakan pusat pengolahan informasi dan koordinasi tubuh."},
+    {question:"Salah satu fungsi sumsum tulang belakang adalah ...",options:["Menghubungkan tulang","Menghantarkan impuls dan menjadi pusat refleks tertentu","Menghasilkan gerak sendiri","Melindungi paru-paru"],answer:1,explanation:"Sumsum tulang belakang menghantarkan impuls antara otak dan bagian tubuh serta menjadi pusat beberapa gerak refleks."},
+    {question:"Saraf tepi memiliki fungsi untuk ...",options:["Menghubungkan sistem saraf pusat dengan bagian tubuh","Membentuk tulang","Menghasilkan energi","Menghubungkan dua tulang"],answer:0,explanation:"Saraf tepi menghubungkan sistem saraf pusat dengan bagian tubuh."},
+    {question:"Bagian sistem gerak yang menghubungkan tulang dan memungkinkan gerakan adalah ...",options:["Otak","Otot","Sendi","Saraf optik"],answer:2,explanation:"Sendi merupakan bagian yang menghubungkan tulang dan memungkinkan gerakan tertentu."},
+    {question:"Pada gerak refleks tertentu, respons cepat dapat diproses melalui ...",options:["Tulang","Sumsum tulang belakang","Sendi","Otot saja"],answer:1,explanation:"Sumsum tulang belakang dapat memproses respons refleks tertentu dengan cepat."}
+];
+
+let questionIndex=0,selectedAnswer=null,score=0,hasAnswered=false;
+const questionText=document.getElementById("questionText");
+const answerList=document.getElementById("answerList");
+const checkAnswer=document.getElementById("checkAnswer");
+const answerFeedback=document.getElementById("answerFeedback");
+const liveScore=document.getElementById("liveScore");
+const questionProgress=document.getElementById("questionProgress");
+const quizProgress=document.getElementById("quizProgress");
+const questionArea=document.getElementById("questionArea");
+const quizResult=document.getElementById("quizResult");
+
+function renderQuestion(){
+    const current=questions[questionIndex];
+    selectedAnswer=null;hasAnswered=false;
+    questionArea.hidden=false;quizResult.hidden=true;
+    answerFeedback.hidden=true;answerFeedback.className="answer-feedback";
+    questionText.textContent=current.question;
+    questionProgress.textContent=`PERTANYAAN ${String(questionIndex+1).padStart(2,"0")} DARI 05`;
+    quizProgress.style.width=`${(questionIndex/questions.length)*100}%`;
+    liveScore.textContent=score;
+    checkAnswer.disabled=true;
+    checkAnswer.textContent="Periksa Jawaban →";
+    answerList.innerHTML="";
+    current.options.forEach((option,index)=>{
+        const button=document.createElement("button");
+        button.className="answer-option";button.type="button";
+        button.innerHTML=`<span class="option-letter">${String.fromCharCode(65+index)}</span><span>${option}</span>`;
+        button.addEventListener("click",()=>{
+            if(hasAnswered)return;
+            selectedAnswer=index;
+            document.querySelectorAll(".answer-option").forEach(i=>i.classList.remove("selected"));
+            button.classList.add("selected");
+            checkAnswer.disabled=false;
+        });
+        answerList.appendChild(button);
+    });
+}
+
+checkAnswer.addEventListener("click",()=>{
+    if(!hasAnswered){
+        if(selectedAnswer===null)return;
+        hasAnswered=true;
+        const current=questions[questionIndex];
+        const isCorrect=selectedAnswer===current.answer;
+        if(isCorrect)score+=20;
+        liveScore.textContent=score;
+        document.querySelectorAll(".answer-option").forEach((button,index)=>{
+            button.disabled=true;
+            if(index===current.answer)button.classList.add("correct");
+            if(index===selectedAnswer&&!isCorrect)button.classList.add("wrong");
+        });
+        answerFeedback.hidden=false;
+        answerFeedback.className="answer-feedback "+(isCorrect?"good":"bad");
+        answerFeedback.textContent=(isCorrect?"Jawabanmu benar! +20 poin. ":"Jawaban belum tepat. 0 poin. ")+current.explanation;
+        checkAnswer.textContent=questionIndex===questions.length-1?"Lihat Hasil →":"Pertanyaan Berikutnya →";
+        quizProgress.style.width=`${((questionIndex+1)/questions.length)*100}%`;
+        return;
+    }
+    if(questionIndex<questions.length-1){questionIndex++;renderQuestion();}
+    else showQuizResult();
+});
+
+function showQuizResult(){
+    questionArea.hidden=true;quizResult.hidden=false;
+    document.getElementById("finalScore").textContent=score;
+    quizProgress.style.width="100%";
+    document.getElementById("resultDetail").textContent=`${score/20} dari 5 jawaban benar.`;
+    const title=document.getElementById("resultTitle");
+    const message=document.getElementById("resultMessage");
+    if(score===100){
+        title.textContent="Luar biasa!";
+        message.textContent="Kamu berhasil menjawab semua soal dengan benar!";
+        openCelebration();
+    }else if(score>=60){
+        title.textContent="Bagus, teruskan!";
+        message.textContent="Kamu sudah memahami sebagian besar materi. Coba pelajari kembali jawaban yang masih salah.";
+    }else{
+        title.textContent="Tetap Semangat!";
+        message.textContent="Tidak masalah. Baca kembali materi dan coba kuis sekali lagi.";
+    }
+}
+
+document.getElementById("retryQuiz").addEventListener("click",()=>{
+    questionIndex=0;selectedAnswer=null;score=0;hasAnswered=false;
+    renderQuestion();
+});
+renderQuestion();
+
+/* ANIMASI YEAAYYY */
+const celebration=document.getElementById("celebration");
+const confettiLayer=document.getElementById("confettiLayer");
+function openCelebration(){celebration.classList.add("show");createConfetti();}
+function closeCelebration(){celebration.classList.remove("show");}
+function createConfetti(){
+    confettiLayer.innerHTML="";
+    const colors=["#76b89a","#e9bd82","#8aa9ca","#df9078","#b1d3bc","#f0d9a9"];
+    for(let i=0;i<90;i++){
+        const piece=document.createElement("span");
+        piece.className="confetti";
+        if(i%3===0)piece.classList.add("round");
+        piece.style.left=Math.random()*100+"%";
+        piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+        piece.style.setProperty("--duration",(2.5+Math.random()*3)+"s");
+        piece.style.setProperty("--delay",Math.random()*1.5+"s");
+        confettiLayer.appendChild(piece);
+    }
+}
+document.getElementById("closeCelebration").addEventListener("click",closeCelebration);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCelebration();});
+</script>
+
+</body>
+</html>
